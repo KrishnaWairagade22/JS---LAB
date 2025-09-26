@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Information</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <video autoplay muted loop id="bg-video">
+    <source src="sit-video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <header>
+    <h1>Student Information</h1>
+  </header>
+
+  <main>
+    <table border="1" cellpadding="10" cellspacing="0" align="center">
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Year</th>
+        <th>Information/th>
+      </tr>
+      
+      
+      <tr>
+        <td>Krishna Wairagade</td>
+        <td>23070521078</td>
+        <td>3rd Year</td>
+        <td><button onclick="showInformation5()">View Information</button></td>
+      </tr>
+
+    </table>
+
+    <br />
+    <a href="index.html" class="btn">Back to Department</a>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SIT Nagpur | Department of CSE</p>
+  </footer>
+
+  <script>
+    
+    function showInformation5() {
+      alert(
+        "👤 Name: Krishna Wairagade\n" +
+        "📌 PRN: 23070521078\n" +
+        "🎂 DOB: 22/05/2005\n" +
+        "🔢 Age: 20\n" +
+        "💼 Skills: Java, C++, SQL, AIML\n" +
+        "📧 Email: krishna@gmail.com\n" +
+        "🎯 Hobbies: Painting, Music, Chess, Football"
+      );
+    }
+  </script>
+</body>
+</html>
