@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form Validation</title>
+
+<style>
+body {
+    background-color: #c7ecee;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 40px;
+}
+.box {
+    width: 350px;
+    background: white;
+    padding: 20px;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 8px #bbb;
+}
+input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+}
+button {
+    background: #1B9CFC;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #0a6fb8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>User Form</h2>
+
+<form id="myForm">
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="email" placeholder="Enter Email">
+    <button type="submit">Submit</button>
+</form>
+
+<p id="output"></p>
+</div>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let out = document.getElementById("output");
+
+    if (name === "" || email === "") {
+        out.innerHTML = "All fields are required!";
+        out.style.color = "red";
+        return;
+    }
+
+    if (!email.includes("@")) {
+        out.innerHTML = "Invalid email address!";
+        out.style.color = "red";
+        return;
+    }
+
+    out.innerHTML = "Form Submitted Successfully!";
+    out.style.color = "green";
+});
+</script>
+
+</body>
+</html>

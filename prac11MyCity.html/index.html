@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My City</title>
+
+<style>
+body {
+    background-color: #f5f6fa;
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+}
+.city {
+    font-size: 40px;
+    color: blue;
+    font-weight: bold;
+}
+.landmarks p {
+    font-size: 20px;
+    margin: 10px 0;
+}
+.blink {
+    color: red;
+    font-weight: bold;
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    50% { opacity: 0; }
+}
+marquee {
+    margin-top: 20px;
+    font-size: 22px;
+    color: green;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="city">Nagpur</div>
+
+<div class="landmarks">
+    <p style="color: green;">Ambazari Lake</p>
+    <p style="color: purple;">Futala Lake</p>
+    <p style="color: orange;">Sitabuldi Fort</p>
+    <p class="blink">SIT Nagpur (My College)</p>
+</div>
+
+<marquee>Welcome to MyCity – The Orange City!</marquee>
+
+</body>
+</html>

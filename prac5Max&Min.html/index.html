@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Array Max & Min</title>
+
+<style>
+body {
+    background-color: #dff9fb;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 40px;
+}
+.box {
+    background: white;
+    width: 350px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px #bbb;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+    <h2>Array Maximum & Minimum</h2>
+
+    <p id="output"></p>
+</div>
+
+<script>
+let arr = [12, 45, 3, 67, 23, 89, 5];
+
+let max = Math.max(...arr);
+let min = Math.min(...arr);
+
+document.getElementById("output").innerHTML = 
+    "Array: " + arr.join(", ") +
+    "<br><br>Maximum Value: <b>" + max + "</b>" +
+    "<br>Minimum Value: <b>" + min + "</b>";
+</script>
+
+</body>
+</html>

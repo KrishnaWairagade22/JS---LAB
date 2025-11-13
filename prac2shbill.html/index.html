@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shopping Bill Calculator</title>
+
+<style>
+body {
+    background: #dff9fb;
+    font-family: Arial;
+    padding: 40px;
+}
+.container {
+    background: white;
+    width: 350px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px gray;
+}
+input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 8px;
+    border: 1px solid gray;
+}
+button {
+    background: #22a6b3;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #0c7b85;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h2>Shopping Bill Calculator</h2>
+
+<input id="price" type="number" placeholder="Enter Price">
+<input id="qty" type="number" placeholder="Enter Quantity">
+
+<button onclick="calculate()">Calculate Bill</button>
+<p id="result" style="font-size:18px;"></p>
+</div>
+
+<script>
+function calculate() {
+    let p = Number(document.getElementById("price").value);
+    let q = Number(document.getElementById("qty").value);
+
+    let total = p * q;
+
+    // Display result
+    document.getElementById("result").innerHTML = 
+        "Total Bill Amount =  " + total;
+}
+</script>
+
+</body>
+</html>

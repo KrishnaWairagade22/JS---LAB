@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Basic Grade Checker</title>
+
+<style>
+    body {
+        background-color: #f1f2f6;
+        font-family: Arial;
+        text-align: center;
+        padding-top: 80px;
+    }
+
+    .box {
+        background: white;
+        width: 300px;
+        margin: auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 8px #ccc;
+    }
+
+    input, button {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #bbb;
+    }
+
+    button {
+        background: #74b9ff;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #4e9af1;
+    }
+
+    #result {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="box">
+    <h3>Grade Checker</h3>
+
+    <input type="number" id="marks" placeholder="Enter Marks">
+
+    <button onclick="checkGrade()">Check Grade</button>
+
+    <p id="result"></p>
+</div>
+
+
+<script>
+function checkGrade() {
+    let marks = Number(document.getElementById("marks").value);
+    let result = document.getElementById("result");
+
+    if (marks === 0 || marks === "") {
+        result.innerHTML = "Please enter valid marks!";
+        result.style.color = "red";
+        return;
+    }
+
+    let grade = "";
+
+    if (marks > 90) grade = "A+";
+    else if (marks > 80) grade = "A";
+    else if (marks > 65) grade = "B";
+    else if (marks >= 50) grade = "C";
+    else grade = "Fail";
+
+    result.innerHTML = "Grade: " + grade;
+    result.style.color = (grade === "Fail") ? "red" : "green";
+}
+</script>
+
+</body>
+</html>

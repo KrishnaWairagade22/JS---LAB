@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Schedule Planner</title>
+
+<style>
+body {
+    background-color: #dcdde1;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 40px;
+}
+table {
+    width: 60%;
+    margin: auto;
+    border-collapse: collapse;
+    background: white;
+}
+td, th {
+    border: 1px solid #999;
+    padding: 12px;
+}
+tr:hover {
+    background-color: #f1f2f6;
+    cursor: pointer;
+}
+#output {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Daily Schedule Planner</h2>
+
+<table>
+    <tr>
+        <th>Time</th>
+        <th>Task</th>
+    </tr>
+    <tr onclick="showTask('Study JavaScript at 9 AM')">
+        <td>9 AM</td>
+        <td>Study JavaScript</td>
+    </tr>
+    <tr onclick="showTask('Project Work at 11 AM')">
+        <td>11 AM</td>
+        <td>Project Work</td>
+    </tr>
+    <tr onclick="showTask('Lunch Break at 1 PM')">
+        <td>1 PM</td>
+        <td>Lunch Break</td>
+    </tr>
+</table>
+
+<p id="output"></p>
+
+<script>
+function showTask(task) {
+    document.getElementById("output").innerHTML = "You clicked on: <b>" + task + "</b>";
+    document.getElementById("output").style.color = "green";
+}
+</script>
+
+</body>
+</html>

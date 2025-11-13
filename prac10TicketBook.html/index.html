@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ticket Booking</title>
+
+<style>
+body {
+    background-color: #c8d6e5;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 40px;
+}
+.box {
+    width: 350px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px #bbb;
+}
+input, select, button {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+}
+button {
+    background: #10ac84;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #0b8a69;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+<h2>Workshop Ticket Booking</h2>
+
+<form id="form">
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="college" placeholder="Enter College">
+    
+    <select id="ticket">
+        <option value="">Select Ticket Type</option>
+        <option value="General">General</option>
+        <option value="VIP">VIP</option>
+    </select>
+
+    <button type="submit">Book Ticket</button>
+</form>
+
+<p id="output"></p>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = name.value;
+    let college = college.value;
+    let ticket = ticket.value;
+    let out = document.getElementById("output");
+
+    if(name === "" || college === "" || ticket === ""){
+        out.innerHTML = "Please fill all fields!";
+        out.style.color = "red";
+        return;
+    }
+
+    out.innerHTML = "Ticket Booked Successfully!<br>Name: " 
+                    + name + "<br>College: " 
+                    + college + "<br>Ticket Type: " + ticket;
+    out.style.color = "green";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Palindrome Checker</title>
+
+<style>
+body {
+    background-color: #f1f2f6;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 40px;
+}
+.box {
+    width: 350px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px #ccc;
+}
+input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+}
+button {
+    background: #6c5ce7;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #564cd6;
+}
+#output {
+    font-size: 18px;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+    <h2>Palindrome Checker</h2>
+
+    <input type="number" id="num" placeholder="Enter Number">
+
+    <button onclick="checkPalindrome()">Check</button>
+
+    <p id="output"></p>
+</div>
+
+<script>
+// function to reverse number
+function reverseNumber(n) {
+    return Number(n.toString().split("").reverse().join(""));
+}
+
+function checkPalindrome() {
+    let number = document.getElementById("num").value;
+    let reversed = reverseNumber(number);
+    let out = document.getElementById("output");
+
+    if (number == "") {
+        out.innerHTML = "Please enter a number!";
+        out.style.color = "red";
+        return;
+    }
+
+    // check palindrome
+    if (Number(number) === reversed) {
+        out.innerHTML = "Reversed Number: " + reversed + "<br>It is a Palindrome ";
+        out.style.color = "green";
+    } else {
+        out.innerHTML = "Reversed Number: " + reversed + "<br>Not a Palindrome ss";
+        out.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gym Admission Form</title>
+
+<style>
+body {
+    background-color: #f7f1e3;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 40px;
+}
+.box {
+    width: 350px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px #ccc;
+}
+input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+}
+button {
+    background: #ff793f;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #e6673e;
+}
+#output {
+    margin-top: 10px;
+    font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+<h2>Gym Registration</h2>
+
+<form id="gymForm">
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="number" id="age" placeholder="Enter Age">
+    <input type="text" id="mobile" placeholder="Enter Mobile Number">
+
+    <button type="submit">Register</button>
+</form>
+
+<p id="output"></p>
+</div>
+
+<script>
+document.getElementById("gymForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let age = Number(document.getElementById("age").value);
+    let mob = document.getElementById("mobile").value;
+    let out = document.getElementById("output");
+
+    if (name === "" || age === "" || mob === "") {
+        out.innerHTML = "All fields required!";
+        out.style.color = "red";
+        return;
+    }
+
+    if (age < 15 || age > 70) {
+        out.innerHTML = "Age must be between 15 and 70!";
+        out.style.color = "red";
+        return;
+    }
+
+    if (mob.length !== 10) {
+        out.innerHTML = "Mobile number must be 10 digits!";
+        out.style.color = "red";
+        return;
+    }
+
+    out.innerHTML = "Registration Successful!<br>Name: " + name + "<br>Age: " + age;
+    out.style.color = "green";
+});
+</script>
+
+</body>
+</html>
